@@ -1,5 +1,3 @@
-# config/routers.yaml — CORRECTED FOR YOUR WORKING TOPOLOGY
-# Uses interface-based OSPF (ip ospf area) — NO network statements
 global:
   connection_method: docker_exec
   timeout: 30
@@ -21,11 +19,11 @@ cost_factors:
   multipliers:
     bandwidth_weight: 0.0
     latency_weight: 0.3
-    packet_loss_weight: 0.7  # High weight for packet loss detection
+    packet_loss_weight: 0.7
 
 routers:
   ABR1:
-    container_name: "GNS3.ABR1.367ce91c-77c4-417b-bccf-1caf454f05b8"
+    container_name: "GNS3.ABR1.7d424777-66ed-4202-95fb-0e1d6a97e8a7"
     router_id: 1.1.1.1
     interfaces:
       - name: eth1
@@ -42,7 +40,7 @@ routers:
         area: 1
 
   ABR2:
-    container_name: "GNS3.ABR2.367ce91c-77c4-417b-bccf-1caf454f05b8"
+    container_name: "GNS3.ABR2.7d424777-66ed-4202-95fb-0e1d6a97e8a7"
     router_id: 2.2.2.2
     interfaces:
       - name: eth1
@@ -59,7 +57,7 @@ routers:
         area: 2
 
   ABR3:
-    container_name: "GNS3.ABR3.367ce91c-77c4-417b-bccf-1caf454f05b8"
+    container_name: "GNS3.ABR3.7d424777-66ed-4202-95fb-0e1d6a97e8a7"
     router_id: 3.3.3.3
     interfaces:
       - name: eth0
@@ -70,7 +68,7 @@ routers:
         area: 0
 
   R1:
-    container_name: "GNS3.R1.367ce91c-77c4-417b-bccf-1caf454f05b8"
+    container_name: "GNS3.R1.7d424777-66ed-4202-95fb-0e1d6a97e8a7"
     router_id: 1.1.1.11
     interfaces:
       - name: eth1
@@ -78,7 +76,7 @@ routers:
         area: 1
 
   R2:
-    container_name: "GNS3.R2.367ce91c-77c4-417b-bccf-1caf454f05b8"
+    container_name: "GNS3.R2.7d424777-66ed-4202-95fb-0e1d6a97e8a7"
     router_id: 1.1.1.12
     interfaces:
       - name: eth1
@@ -86,7 +84,7 @@ routers:
         area: 1
 
   R3:
-    container_name: "GNS3.R3.367ce91c-77c4-417b-bccf-1caf454f05b8"
+    container_name: "GNS3.R3.7d424777-66ed-4202-95fb-0e1d6a97e8a7"
     router_id: 2.2.2.11
     interfaces:
       - name: eth1
@@ -94,14 +92,13 @@ routers:
         area: 2
 
   R4:
-    container_name: "GNS3.R4.367ce91c-77c4-417b-bccf-1caf454f05b8"
+    container_name: "GNS3.R4.7d424777-66ed-4202-95fb-0e1d6a97e8a7"
     router_id: 2.2.2.12
     interfaces:
       - name: eth1
         ip: 10.2.2.2
         area: 2
 
-# Monitored links for optimization
 monitored_links:
   # Area 0 Backbone
   - name: "ABR1-ABR2"

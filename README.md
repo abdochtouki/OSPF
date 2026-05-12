@@ -6,29 +6,26 @@
 
 ## Overview
 
-OSPF Optimizer is an intelligent network optimization tool that dynamically adjusts OSPF costs in **FRRouting** networks based on real-time performance metrics:
+OSPF Optimizer dynamically adjusts OSPF costs in FRRouting (FRR) networks based on live metrics:
 
-- **Bandwidth Utilization** - Monitors link capacity usage
-- **Latency** - Tracks network delay patterns
-- **Packet Loss** - Detects and responds to quality degradation
+- Bandwidth utilization
+- Latency
+- Packet loss
 
-## Architecture
+The project is designed to run against GNS3 topologies that use FRR Docker containers.
 
-| Component | Technology |
-|-----------|-------------|
-| Routing Engine | **FRRouting (FRR)** - Docker Containers |
-| End Devices | **Alpine Linux** - Docker Containers |
-| Network Simulator | **GNS3** |
-| Management | Direct Docker Exec (SSH-free) |
+## Requirements
 
-## Prerequisites
-
-- Python 3.8 or higher
+- Python 3.8+
 - Docker Engine
-- GNS3 (for network simulation)
-- FRRouting containers
+- GNS3 (with the project topology loaded)
+- FRRouting containers (FRR images in GNS3)
 
-## Installation
+## Local Setup
+
+1. Clone or open the project directory.
+2. Create and activate a virtual environment.
+3. Install Python dependencies.
 
 ```bash
 cd ~/OSPF_Optimizer
@@ -37,98 +34,78 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Quick Start
+## Run Locally (Step-by-Step)
 
-### Automatic Deployment (Recommended)
-
-The `auto_start.py` script automatically detects GNS3 containers and configures the environment:
+1. Start GNS3 and open the topology project.
+2. Start all routers (ABR1/ABR2/ABR3/R1/R2/R3/R4).
+3. Verify the containers are running:
 
 ```bash
-# Standard deployment with web dashboard
-python3 auto_start.py --web
+docker ps
+```
 
-# Test mode (dry-run) with verbose output
-python3 auto_start.py --dry-run --verbose
+4. Detect containers and update the config:
 
-# Container detection only
+```bash
 python3 auto_start.py --detect-only
 ```
 
-**Alternative Shell Script (Linux/Unix):**
-```bash
-chmod +x auto_start.sh
-./auto_start.sh --web --port 8080
-```
-
-### CLI Options
-
-| Option | Description |
-|--------|-------------|
-| `--web` | Enable web-based dashboard |
-| `--port <PORT>` | Web server port (default: 8080) |
-| `--dry-run` | Preview changes without applying |
-| `--verbose` | Enable detailed logging |
-| `--detect-only` | Detect containers without starting services |
-| `--no-update` | Use existing configuration |
-| `--simulation` | Run with simulated metrics |
-| `--once` | Execute single optimization cycle and exit |
-
-## Manual Operation
-
-### Simulation Mode
-
-Test the optimizer with simulated network data:
+5. Start the optimizer with the web dashboard:
 
 ```bash
-python3 ospf_optimizer.py --simulation --once
+python3 auto_start.py --web --port 8080
 ```
 
-### Production Mode
+6. Open the dashboard in your browser:
 
-Run against live network infrastructure:
+```
+http://localhost:8080
+```
+
+## Common Commands
+
+Run a single optimization cycle:
 
 ```bash
 python3 ospf_optimizer.py --once
 ```
 
-### Web Dashboard
-
-Launch the monitoring dashboard:
+Dry-run without applying changes:
 
 ```bash
-python3 ospf_optimizer.py --config config/routers.yaml --web --port 8080
+python3 auto_start.py --dry-run --verbose
 ```
 
-## FRRouting Commands
+Simulation mode (no real router changes):
 
-### Verify OSPF Neighbors
 ```bash
-docker exec R1 vtysh -c "show ip ospf neighbor"
+python3 ospf_optimizer.py --simulation --once
 ```
 
-### Check OSPF Interfaces
+## FRR Verification (Examples)
+
 ```bash
-docker exec R1 vtysh -c "show ip ospf interface"
+docker exec GNS3.ABR1.<id> vtysh -c "show ip ospf neighbor"
+docker exec GNS3.ABR1.<id> vtysh -c "show ip ospf interface"
+docker exec GNS3.ABR1.<id> vtysh -c "show ip route ospf"
 ```
 
-### Display OSPF Routes
+## Troubleshooting
+
+- If container names change after restarting GNS3, run:
+
 ```bash
-docker exec R1 vtysh -c "show ip route ospf"
+python3 auto_start.py --detect-only
 ```
 
-## Configuration
+- If you see `No such container`, the container name in `config/routers.yaml` is stale.
+- If you see `vtysh.conf` missing or `ospfd is not running`, ensure FRR daemons are enabled.
 
-Configuration files are located in `config/routers.yaml`. See [Configuration Guide](docs/configuration.md) for details.
+## Documentation
 
-## Contributing
-
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+See `docs/Documentation.md` for a deeper walkthrough of the project and topology.
 
 ## License
 
-This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
-
-## Support
-
-For issues and questions, please open an issue on the GitHub repository.
+MIT License. See [LICENSE](LICENSE).
 
